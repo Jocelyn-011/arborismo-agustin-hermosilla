@@ -70,7 +70,7 @@
     const nextHeroButton = document.querySelector("[data-hero-next]");
     const heroDots = Array.from(document.querySelectorAll("[data-hero-to]"));
     let heroIndex = 0;
-    let heroTouchStartX = null;
+    let heroPointerStartX = null;
 
     function updateHeroSlide(index) {
       heroIndex = (index + heroSlides.length) % heroSlides.length;
@@ -96,15 +96,36 @@
     heroDots.forEach((dot) => {
       dot.addEventListener("click", () => updateHeroSlide(Number(dot.dataset.heroTo)));
     });
-    heroSwipeSurface.addEventListener("touchstart", (event) => {
-      heroTouchStartX = event.changedTouches[0].clientX;
+
+    function useHeroKeyboard(event) {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      changeHeroSlide(event.key === "ArrowRight" ? 1 : -1);
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      const target = event.target;
+      if (target instanceof Element && target.closest("a, button, input, select, textarea, [contenteditable='true']")) return;
+      const bounds = heroCarousel.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+      useHeroKeyboard(event);
+    });
+
+    heroSwipeSurface.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || (event.target instanceof Element && event.target.closest("a, button"))) return;
+      heroPointerStartX = event.clientX;
     }, { passive: true });
-    heroSwipeSurface.addEventListener("touchend", (event) => {
-      if (heroTouchStartX === null) return;
-      const distance = event.changedTouches[0].clientX - heroTouchStartX;
-      heroTouchStartX = null;
+    heroSwipeSurface.addEventListener("pointerup", (event) => {
+      if (heroPointerStartX === null) return;
+      const distance = event.clientX - heroPointerStartX;
+      heroPointerStartX = null;
       if (Math.abs(distance) < 45) return;
       changeHeroSlide(distance < 0 ? 1 : -1);
+    }, { passive: true });
+    heroSwipeSurface.addEventListener("pointercancel", () => {
+      heroPointerStartX = null;
     }, { passive: true });
   }
 
