@@ -17,5 +17,5 @@ window.ARBORISTA_CONFIG = {
   BOOKING_URL: "",
   WORKING_DAYS: [1, 2, 3, 4, 5],
   BLOCKED_DATES: [],
-  SERVICE_AREA: "Santiago y sectores a coordinar",
+  SERVICE_AREA: "Región Metropolitana",
 };

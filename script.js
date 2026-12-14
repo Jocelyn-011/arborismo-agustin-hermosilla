@@ -7,7 +7,7 @@
     BOOKING_URL: "",
     WORKING_DAYS: [1, 2, 3, 4, 5],
     BLOCKED_DATES: [],
-    SERVICE_AREA: "Santiago y sectores a coordinar",
+    SERVICE_AREA: "Región Metropolitana",
   };
 
   const config = { ...defaults, ...(window.ARBORISTA_CONFIG || {}) };
@@ -128,7 +128,7 @@
     bookingLink.classList.remove("is-hidden");
     availabilityMessage.textContent = "Puedes indicar una fecha tentativa o revisar la agenda del equipo.";
   } else {
-    availabilityMessage.textContent = "Selecciona una fecha tentativa. La confirmación llega por WhatsApp.";
+    availabilityMessage.textContent = "Selecciona una fecha tentativa. La confirmación llega por WhatsApp, sin pago online en esta etapa.";
   }
   byId("service-area").textContent = config.SERVICE_AREA;
   byId("current-year").textContent = String(new Date().getFullYear());
@@ -161,7 +161,7 @@
   document.querySelectorAll(".js-whatsapp").forEach((link) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();
-      const genericMessage = "Hola, quiero consultar por un servicio de arborismo.";
+      const genericMessage = "Hola, quiero consultar por un servicio de arborismo en la Región Metropolitana.";
       if (openWhatsApp(genericMessage)) return;
       byId("cotiza").scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -185,7 +185,7 @@
       "",
       `*Nombre:* ${data.name}`,
       `*Teléfono:* ${data.phone}`,
-      `*Comuna / sector:* ${data.sector}`,
+      `*Comuna (Región Metropolitana):* ${data.sector}`,
       `*Dirección:* ${data.address}`,
       `*Cantidad de árboles:* ${data.trees}`,
       `*Trabajo principal:* ${data.workType}`,
@@ -199,6 +199,9 @@
       "",
       "*Descripción del terreno y trabajo*",
       data.description,
+      "",
+      "*Fotos para evaluación*",
+      "Para agilizar la cotización, adjuntaré en este chat fotos del árbol, su base, la copa, los accesos y el entorno si las tengo.",
       "",
       "Entiendo que esta solicitud está sujeta a evaluación y no confirma una reserva ni un precio definitivo.",
     ].join("\n");
@@ -218,7 +221,7 @@
     const data = Object.fromEntries(new FormData(form).entries());
     const message = quoteMessage(data);
     if (openWhatsApp(message)) {
-      formStatus.textContent = "Abrimos WhatsApp con tu solicitud ordenada. Envía el mensaje para que el equipo la reciba.";
+      formStatus.textContent = "Abrimos WhatsApp con tu solicitud ordenada. Envía el mensaje y adjunta 3 a 5 fotos para que el equipo evalúe mejor la faena.";
     } else {
       formStatus.textContent = "La solicitud está lista, pero falta configurar el número laboral de WhatsApp.";
       formStatus.classList.add("error");

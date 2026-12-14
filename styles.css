@@ -84,7 +84,7 @@ p { margin-bottom: 1rem; }
 .section-heading > div { max-width: 46rem; }
 .section-heading h2 { margin-bottom: 0; }
 .section-heading > p { max-width: 21rem; margin: 0; color: var(--muted); font-size: .98rem; }
-.services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #ccd6cd; border: 1px solid #ccd6cd; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #ccd6cd; border: 1px solid #ccd6cd; }
 .service-card { min-height: 20.5rem; position: relative; display: flex; flex-direction: column; background: var(--white); padding: 1.65rem; }
 .service-card p:not(.service-number) { color: var(--muted); font-size: .93rem; }
 .service-card-featured { background: var(--pine); color: var(--white); }
@@ -133,6 +133,8 @@ p { margin-bottom: 1rem; }
 .legend-dot.selected { background: var(--gold); }
 .legend-dot.unavailable { background: #e4e8e4; }
 .agenda-helper { min-height: 1.55em; margin: 1.65rem 0 0; color: var(--fern) !important; font-size: .87rem !important; font-weight: 650; }
+.agenda-payment-note { margin-top: 1.25rem; padding: .85rem 1rem; max-width: 29rem; border-left: 3px solid var(--gold); background: #fbfaef; color: #465249 !important; font-size: .86rem !important; line-height: 1.45; }
+.agenda-payment-note strong { display: block; margin-bottom: .2rem; color: var(--pine); }
 .calendar-card { background: var(--white); padding: clamp(1.1rem, 3vw, 2rem); border: 1px solid #e1e7e0; box-shadow: var(--shadow); }
 .calendar-header { display: grid; grid-template-columns: 2.35rem 1fr 2.35rem; align-items: center; margin-bottom: 1.4rem; text-align: center; }
 .calendar-header h3 { margin: 0; font-family: Inter, ui-sans-serif, sans-serif; font-size: 1.05rem; font-weight: 790; letter-spacing: -.01em; text-transform: capitalize; }
@@ -152,6 +154,10 @@ p { margin-bottom: 1rem; }
 .quote-layout { display: grid; grid-template-columns: .68fr 1.32fr; gap: clamp(2.5rem, 8vw, 8.5rem); align-items: start; }
 .quote-aside { position: sticky; top: 6.5rem; }
 .quote-aside > p:not(.eyebrow) { max-width: 25rem; color: var(--muted); }
+.service-area-note { display: grid; grid-template-columns: 1.5rem 1fr; gap: .65rem; max-width: 25rem; margin: 1.5rem 0 0; padding: .9rem; border: 1px solid #cddacb; background: #f6faf5; }
+.service-area-note > span { color: var(--fern); font-size: 1.25rem; line-height: 1.1; }
+.service-area-note p { margin: 0; color: #465249; font-size: .84rem; line-height: 1.38; }
+.service-area-note strong { display: block; margin-bottom: .15rem; color: var(--pine); font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; }
 .quote-points { margin-top: 2rem; display: grid; gap: 1rem; }
 .quote-points div { display: grid; grid-template-columns: 1.5rem 1fr; gap: .65rem; }
 .quote-points span { width: 1.32rem; height: 1.32rem; display: grid; place-items: center; border-radius: 50%; background: #dce9cf; color: var(--fern); font-size: .8rem; font-weight: 900; }
@@ -173,6 +179,10 @@ p { margin-bottom: 1rem; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--fern); box-shadow: 0 0 0 3px rgba(46,106,84,.14); }
 .field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--danger); }
 .field small { color: var(--muted); font-size: .7rem; line-height: 1.35; }
+.photo-request { display: grid; grid-template-columns: 1.8rem 1fr; gap: .7rem; margin-top: 1.05rem; padding: .9rem; color: #36453b; background: #eff5ea; border: 1px solid #d1decf; }
+.photo-request > span { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; color: var(--fern); background: #dae9d5; border-radius: 50%; font-size: .74rem; }
+.photo-request strong { display: block; color: var(--pine); font-size: .82rem; }
+.photo-request p { margin: .12rem 0 0; font-size: .76rem; line-height: 1.42; }
 .extras-fieldset { margin: 1.5rem 0 0; padding: 1.15rem 0 0; border: 0; border-top: 1px solid var(--line); }
 .extras-fieldset legend { padding: 0; }
 .selected-date-panel { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; margin-top: 1.35rem; padding: .78rem .9rem; border-left: 3px solid var(--gold); background: #fbfaef; }

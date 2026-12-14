@@ -1,6 +1,6 @@
 # Sitio de Arborismo — Agustín Hermosilla
 
-Landing estática preparada para **GitHub Pages**. Incluye servicios, presentación profesional, credenciales informadas, agenda de fechas tentativas y un formulario que envía la solicitud completa a WhatsApp.
+Landing estática preparada para **GitHub Pages**. Incluye servicios, presentación profesional, credenciales informadas, agenda de fechas tentativas y un formulario que envía la solicitud completa a WhatsApp. La cobertura pública está delimitada a la **Región Metropolitana**.
 
 ## Antes de publicar
 
@@ -53,3 +53,5 @@ Esto actualizará el calendario público al volver a publicar el sitio, pero no 
 - La credencial se presenta como información entregada por el profesional; se recomienda enlazar una fuente oficial de verificación si se dispone de ella.
 - No se muestra precio fijo: el valor depende de especie, altura, acceso, riesgo, residuos y servicios adicionales.
 - Las direcciones y descripciones del cliente se envían solo en su mensaje de WhatsApp; esta página no almacena formularios ni datos de clientes.
+- Las fotos no se cargan al sitio: la persona debe adjuntarlas manualmente dentro de WhatsApp. Esto evita guardar imágenes de predios y clientes en un repositorio público.
+- No se publican pagos online, abonos, una política de cancelación ni un plazo fijo de respuesta hasta que el profesional los defina.
