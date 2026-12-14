@@ -90,7 +90,7 @@
                 <svg viewBox="0 0 24 24"><path d="M12 21V11M12 15c-6 0-7-5-6-9 4 0 7 2 6 9ZM12 18c6 0 7-5 6-9-4 0-7 2-6 9Z"/></svg>
               </div>
               <p class="service-number">01</p>
-              <h3>Poda y manejo de árboles</h3>
+              <h3>Poda, manejo y tala controlada</h3>
               <p>Intervenciones planificadas según la condición del árbol, el entorno y el objetivo del trabajo.</p>
             </article>
             <article class="service-card">
@@ -129,7 +129,7 @@
               </div>
               <p class="service-number">06</p>
               <h3>Retiro y limpieza</h3>
-              <p>Retiro de ramas y residuos, con la opción de conservar o retirar la leña según tu necesidad.</p>
+              <p>Retiro de ramas, pasto y otros residuos, con la alternativa de conservar la leña si corresponde.</p>
             </article>
           </div>
         </div>
@@ -178,7 +178,7 @@
           <ol class="process-list">
             <li>
               <span class="process-index">01</span>
-              <div><h3>Cuéntanos el trabajo</h3><p>Indica comuna y región, cantidad de árboles, dirección, complementos y una descripción del terreno. Si es fuera de la Región Metropolitana, cuéntanoslo igual.</p></div>
+              <div><h3>Cuéntanos el trabajo</h3><p>Cuéntanos qué trabajo necesitas, dónde se realizará y cómo es el terreno. Si es fuera de la Región Metropolitana, indica comuna y región para evaluar el traslado.</p></div>
             </li>
             <li>
               <span class="process-index">02</span>
@@ -225,15 +225,14 @@
               <div class="field"><label for="address">Dirección del trabajo *</label><input id="address" name="address" type="text" autocomplete="street-address" required /></div>
             </div>
             <div class="form-grid two-cols">
-              <div class="field"><label for="trees">Cantidad de árboles *</label><select id="trees" name="trees" required><option value="">Selecciona una opción</option><option>1 árbol</option><option>2 a 5 árboles</option><option>6 a 10 árboles</option><option>Más de 10 árboles</option><option>No estoy seguro/a</option></select></div>
-              <div class="field"><label for="work-type">Trabajo principal *</label><select id="work-type" name="workType" required><option value="">Selecciona una opción</option><option>Poda / manejo de árboles</option><option>Revisión de riesgo del árbol</option><option>Retiro de ramas o tala controlada</option><option>Recuperación de dron en altura</option><option>Arreglo de palmeras</option><option>Desmalezado o corte de pasto</option><option>Otro / por evaluar</option></select></div>
+              <div class="field"><label for="work-type">Trabajo principal *</label><select id="work-type" name="workType" required><option value="">Selecciona una opción</option><option>Poda, manejo o tala controlada</option><option>Revisión de riesgo del árbol</option><option>Recuperación de dron en altura</option><option>Arreglo de palmeras</option><option>Desmalezado o corte de pasto</option><option>Otro / por evaluar</option></select></div>
+              <div class="field"><label for="trees">Cantidad de árboles involucrados *</label><select id="trees" name="trees" required><option value="">Selecciona una opción</option><option>1 árbol</option><option>2 a 5 árboles</option><option>6 a 10 árboles</option><option>Más de 10 árboles</option><option>No aplica — trabajo sin árboles</option><option>No estoy seguro/a</option></select></div>
             </div>
             <fieldset class="extras-fieldset">
               <legend>Servicios complementarios</legend>
-              <div class="form-grid three-cols">
-                <div class="field"><label for="firewood">¿Retiramos la leña?</label><select id="firewood" name="firewood"><option value="Por evaluar">Por evaluar</option><option>Sí, retirar leña</option><option>No, conservar leña</option></select></div>
-                <div class="field"><label for="lawn">¿Corte de pasto?</label><select id="lawn" name="lawn"><option value="No">No</option><option value="Sí">Sí</option><option value="Por evaluar">Por evaluar</option></select></div>
-                <div class="field"><label for="palms">¿Arreglo de palmeras?</label><select id="palms" name="palms"><option value="No">No</option><option value="Sí">Sí</option><option value="Por evaluar">Por evaluar</option></select></div>
+              <div class="form-grid two-cols">
+                <div class="field"><label for="waste">¿Qué hacemos con los residuos?</label><select id="waste" name="waste"><option value="Por evaluar">Por evaluar</option><option>Retirar residuos y llevarlos</option><option>Dejar residuos ordenados en el lugar</option><option>Conservar la leña en el lugar</option></select><small>Pasto, ramas, leña u otros residuos de la faena.</small></div>
+                <div class="field"><label for="lawn">¿Agregar corte de pasto?</label><select id="lawn" name="lawn"><option value="No">No</option><option value="Sí">Sí</option><option value="Por evaluar">Por evaluar</option></select></div>
               </div>
             </fieldset>
             <div class="field"><label for="description">Descripción breve del terreno y trabajo *</label><textarea id="description" name="description" rows="4" placeholder="Ej.: árbol junto a casa, acceso por pasillo, ramas cercanas a cableado, estacionamiento disponible…" required></textarea><small>Si puedes, menciona accesos, altura aproximada, riesgos y cualquier condición importante. Si es fuera de la Región Metropolitana, incluye la comuna y región.</small></div>
@@ -253,7 +252,7 @@
             <details><summary>¿Por qué no aparece un precio fijo?<span aria-hidden="true">+</span></summary><p>El valor depende de la cantidad, tamaño y condición de los árboles, accesos, riesgo, retiro de residuos y tareas adicionales. Cada caso se evalúa para entregar una propuesta clara y responsable.</p></details>
             <details><summary>¿Cómo se coordina la fecha?<span aria-hidden="true">+</span></summary><p>Después de revisar y aprobar el trabajo, el equipo coordina la fecha directamente contigo por WhatsApp.</p></details>
             <details><summary>¿Qué ocurre si hay cableado o zonas de riesgo?<span aria-hidden="true">+</span></summary><p>Indícalo en la descripción y adjunta fotos por WhatsApp. Los trabajos cercanos a tendido eléctrico, construcciones u otras condiciones de riesgo se revisan antes de confirmar la ejecución.</p></details>
-            <details><summary>¿Cómo se coordinan el pago y la respuesta?<span aria-hidden="true">+</span></summary><p>Los medios y condiciones de pago se coordinan directamente una vez aceptada la cotización. El equipo responde por WhatsApp después de revisar los antecedentes; no se publica un plazo fijo hasta conocer la faena.</p></details>
+            <details><summary>¿Cómo se coordinan el pago y la respuesta?<span aria-hidden="true">+</span></summary><p>Una vez aceptada la cotización, coordinaremos los medios y condiciones de pago. El equipo revisará tu solicitud y responderá por WhatsApp cuando tenga la información necesaria; el tiempo de respuesta depende de la evaluación de cada trabajo.</p></details>
             <details><summary>¿Atienden fuera de la Región Metropolitana?<span aria-hidden="true">+</span></summary><p>Sí, cuando el traslado y las condiciones del trabajo lo hacen viable. Indica comuna y región en tu solicitud para que el equipo lo evalúe antes de confirmar.</p></details>
           </div>
         </div>
@@ -279,6 +278,6 @@
     </a>
 
     <script src="site-config.js?v=20261214-3"></script>
-    <script src="script.js?v=20261214-3"></script>
+    <script src="script.js?v=20261214-4"></script>
   </body>
 </html>
