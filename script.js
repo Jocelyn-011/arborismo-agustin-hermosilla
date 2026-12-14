@@ -65,7 +65,7 @@
   const heroCarousel = document.querySelector("[data-hero-carousel]");
   const heroSlides = Array.from(document.querySelectorAll("[data-hero-slide]"));
   if (heroCarousel && heroSlides.length) {
-    const heroStatus = byId("hero-carousel-status");
+    const heroSwipeSurface = heroCarousel.closest(".hero") || heroCarousel;
     const previousHeroButton = document.querySelector("[data-hero-previous]");
     const nextHeroButton = document.querySelector("[data-hero-next]");
     const heroDots = Array.from(document.querySelectorAll("[data-hero-to]"));
@@ -85,9 +85,6 @@
         if (active) dot.setAttribute("aria-current", "true");
         else dot.removeAttribute("aria-current");
       });
-      if (heroStatus) {
-        heroStatus.textContent = `Faena ${heroIndex + 1} de ${heroSlides.length} · ${heroSlides[heroIndex].dataset.heroTitle}`;
-      }
     }
 
     function changeHeroSlide(direction) {
@@ -99,10 +96,10 @@
     heroDots.forEach((dot) => {
       dot.addEventListener("click", () => updateHeroSlide(Number(dot.dataset.heroTo)));
     });
-    heroCarousel.addEventListener("touchstart", (event) => {
+    heroSwipeSurface.addEventListener("touchstart", (event) => {
       heroTouchStartX = event.changedTouches[0].clientX;
     }, { passive: true });
-    heroCarousel.addEventListener("touchend", (event) => {
+    heroSwipeSurface.addEventListener("touchend", (event) => {
       if (heroTouchStartX === null) return;
       const distance = event.changedTouches[0].clientX - heroTouchStartX;
       heroTouchStartX = null;

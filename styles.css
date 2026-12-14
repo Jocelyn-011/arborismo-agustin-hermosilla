@@ -60,7 +60,7 @@ p { margin-bottom: 1rem; }
 .hero-slide.is-active { visibility: visible; opacity: 1; transition: opacity .6s ease; }
 .hero-shade { background: linear-gradient(90deg, rgba(4, 22, 17, .9) 0%, rgba(7, 31, 23, .75) 28%, rgba(7, 31, 23, .12) 69%, rgba(7, 31, 23, .16) 100%), linear-gradient(0deg, rgba(4, 19, 14, .52), transparent 50%); }
 .hero-shade { z-index: 1; }
-.hero-carousel-controls, .hero-carousel-pagination, .hero-carousel-status { position: absolute; z-index: 2; }
+.hero-carousel-controls, .hero-carousel-pagination { position: absolute; z-index: 4; }
 .hero-carousel-controls { inset: 0; pointer-events: none; }
 .hero-carousel-control { position: absolute; top: 50%; display: grid; width: 3.15rem; height: 3.15rem; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.58); border-radius: 50%; color: var(--white); background: rgba(6, 31, 23, .42); font-size: 2.45rem; line-height: 1; backdrop-filter: blur(4px); pointer-events: auto; transform: translateY(-50%); transition: background .2s, border-color .2s; }
 .hero-carousel-control span { display: block; transform: translateY(-.08em); }
@@ -71,7 +71,6 @@ p { margin-bottom: 1rem; }
 .hero-carousel-pagination { top: calc(50% + 3.25rem); right: clamp(1rem, 3vw, 3.2rem); display: flex; align-items: center; gap: .55rem; }
 .hero-carousel-dot { width: .76rem; height: .76rem; padding: 0; border: 1px solid rgba(255,255,255,.72); border-radius: 50%; background: rgba(255,255,255,.38); transition: transform .2s, background .2s, border-color .2s; }
 .hero-carousel-dot:hover, .hero-carousel-dot.is-active { border-color: #f0d36c; background: #f0d36c; transform: scale(1.15); }
-.hero-carousel-status { top: calc(50% + 1.15rem); right: clamp(1rem, 3vw, 3.2rem); margin: 0; color: rgba(255,255,255,.87); font-size: .76rem; letter-spacing: .04em; }
 .hero-content { position: relative; z-index: 3; padding-top: 9.5rem; padding-bottom: clamp(5.5rem, 8vw, 7rem); }
 .eyebrow { color: var(--fern); font-size: .72rem; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 1.1rem; }
 .eyebrow.light { color: #e6f2d6; }
@@ -239,7 +238,6 @@ p { margin-bottom: 1rem; }
   .hero-carousel-next { right: .85rem; }
   .hero-carousel-pagination { top: calc(45% + 2.55rem); right: .85rem; left: auto; gap: .45rem; }
   .hero-carousel-dot { width: .68rem; height: .68rem; }
-  .hero-carousel-status { display: none; }
   .hero-meta { display: grid; gap: .5rem; }
   .services-grid, .process-list, .two-cols, .three-cols { grid-template-columns: 1fr; }
   .service-card { min-height: 14.5rem; }
