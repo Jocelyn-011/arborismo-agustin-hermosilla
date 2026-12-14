@@ -32,7 +32,8 @@ La página no publica una agenda ni fecha de reserva. Cada solicitud llega por W
 - `styles.css`: diseño adaptable a celular y computador.
 - `script.js`: navegación, validación y generación del mensaje de WhatsApp.
 - `site-config.js`: número de WhatsApp y texto de cobertura.
-- `assets/hero-arborista.png`: imagen de cabecera original generada para este sitio.
+- `assets/hero-agustin.png`: foto principal del equipo, preparada sin controles de captura.
+- `assets/faena-altura.png`, `assets/palmera-faena.png` y `assets/corte-controlado.png`: galería de trabajos mostrada en la cabecera.
 
 ## Notas de uso responsable
 
