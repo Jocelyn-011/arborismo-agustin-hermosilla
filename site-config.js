@@ -10,5 +10,5 @@
 window.ARBORISTA_CONFIG = {
   WHATSAPP_NUMBER: "",
   WHATSAPP_DISPLAY: "+56 9 XXXX XXXX",
-  SERVICE_AREA: "Región Metropolitana y otras regiones sujetas a evaluación",
+  SERVICE_AREA: "Región Metropolitana y traslados a convenir",
 };

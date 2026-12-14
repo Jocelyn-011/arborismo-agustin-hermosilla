@@ -103,12 +103,12 @@ p { margin-bottom: 1rem; }
 .section-heading h2 { margin-bottom: 0; }
 .section-heading > p { max-width: 21rem; margin: 0; color: var(--muted); font-size: .98rem; }
 .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #ccd6cd; border: 1px solid #ccd6cd; }
-.service-card { min-height: 20.5rem; position: relative; display: flex; flex-direction: column; background: var(--white); padding: 1.65rem; }
-.service-card p:not(.service-number) { color: var(--muted); font-size: .93rem; }
-.service-number { margin: 0 0 auto; color: var(--gold); font-size: .73rem; letter-spacing: .12em; font-weight: 780; }
-.service-icon { width: 2.9rem; height: 2.9rem; display: grid; place-items: center; margin-bottom: 1rem; color: var(--pine); background: #e7eee5; border-radius: 50%; }
+.service-card { min-height: 20.5rem; position: relative; display: grid; grid-template-rows: 1fr 3.35rem 5.3rem; background: var(--white); padding: 1.65rem; }
+.service-card p:not(.service-number) { align-self: start; margin: 0; color: var(--muted); font-size: .93rem; }
+.service-number { align-self: start; margin: 0; color: var(--gold); font-size: .73rem; letter-spacing: .12em; font-weight: 780; }
+.service-icon { position: absolute; top: 1.65rem; right: 1.65rem; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; color: var(--pine); background: #e7eee5; border-radius: 50%; }
 .service-icon svg { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.service-card h3 { margin-top: 1.1rem; }
+.service-card h3 { align-self: start; margin: 0; }
 .small-link { margin-top: .7rem; font-size: .88rem; }
 
 .credentials-layout { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: clamp(3rem, 10vw, 10rem); }
@@ -166,6 +166,8 @@ p { margin-bottom: 1rem; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--fern); box-shadow: 0 0 0 3px rgba(46,106,84,.14); }
 .field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--danger); }
 .field small { color: var(--muted); font-size: .7rem; line-height: 1.35; }
+.field-note { margin: .55rem 0 0; color: var(--muted); font-size: .7rem; line-height: 1.35; }
+.description-field { margin-top: 1.35rem; }
 .photo-request { display: grid; grid-template-columns: 1.8rem 1fr; gap: .7rem; margin-top: 1.05rem; padding: .9rem; color: #36453b; background: #eff5ea; border: 1px solid #d1decf; }
 .photo-request > span { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; color: var(--fern); background: #dae9d5; border-radius: 50%; font-size: .74rem; }
 .photo-request strong { display: block; color: var(--pine); font-size: .82rem; }
