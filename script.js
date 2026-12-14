@@ -62,74 +62,52 @@
     });
   });
 
-  const galleryDialog = byId("work-gallery-dialog");
-  const galleryThumbs = Array.from(document.querySelectorAll(".hero-gallery-thumb"));
-  if (galleryDialog && galleryThumbs.length) {
-    const galleryImage = byId("gallery-image");
-    const galleryCaption = byId("gallery-caption");
-    const galleryCount = byId("gallery-count");
-    const previousButton = galleryDialog.querySelector("[data-gallery-prev]");
-    const nextButton = galleryDialog.querySelector("[data-gallery-next]");
-    const closeButton = galleryDialog.querySelector("[data-gallery-close]");
-    let galleryIndex = 0;
-    let galleryOpener = null;
-    let touchStartX = null;
+  const heroCarousel = document.querySelector("[data-hero-carousel]");
+  const heroSlides = Array.from(document.querySelectorAll("[data-hero-slide]"));
+  if (heroCarousel && heroSlides.length) {
+    const heroStatus = byId("hero-carousel-status");
+    const previousHeroButton = document.querySelector("[data-hero-previous]");
+    const nextHeroButton = document.querySelector("[data-hero-next]");
+    const heroDots = Array.from(document.querySelectorAll("[data-hero-to]"));
+    let heroIndex = 0;
+    let heroTouchStartX = null;
 
-    function updateGallery(index) {
-      galleryIndex = (index + galleryThumbs.length) % galleryThumbs.length;
-      const thumb = galleryThumbs[galleryIndex];
-      const image = thumb.querySelector("img");
-      galleryImage.src = image.currentSrc || image.src;
-      galleryImage.alt = thumb.dataset.alt || "";
-      galleryCaption.textContent = thumb.dataset.caption || "";
-      galleryCount.textContent = `Imagen ${galleryIndex + 1} de ${galleryThumbs.length}`;
-    }
-
-    function openGallery(index, opener) {
-      galleryOpener = opener;
-      updateGallery(index);
-      if (!galleryDialog.open) galleryDialog.showModal();
-      closeButton.focus();
-    }
-
-    function changeGallery(direction) {
-      updateGallery(galleryIndex + direction);
-    }
-
-    galleryThumbs.forEach((thumb, index) => {
-      thumb.addEventListener("click", () => openGallery(index, thumb));
-    });
-    previousButton.addEventListener("click", () => changeGallery(-1));
-    nextButton.addEventListener("click", () => changeGallery(1));
-    closeButton.addEventListener("click", () => galleryDialog.close());
-
-    galleryDialog.addEventListener("click", (event) => {
-      if (event.target === galleryDialog) galleryDialog.close();
-    });
-    galleryDialog.addEventListener("close", () => {
-      galleryImage.removeAttribute("src");
-      if (galleryOpener) galleryOpener.focus();
-    });
-    document.addEventListener("keydown", (event) => {
-      if (!galleryDialog.open) return;
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        changeGallery(-1);
+    function updateHeroSlide(index) {
+      heroIndex = (index + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach((slide, slideIndex) => {
+        const active = slideIndex === heroIndex;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+      });
+      heroDots.forEach((dot, dotIndex) => {
+        const active = dotIndex === heroIndex;
+        dot.classList.toggle("is-active", active);
+        if (active) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+      if (heroStatus) {
+        heroStatus.textContent = `Faena ${heroIndex + 1} de ${heroSlides.length} · ${heroSlides[heroIndex].dataset.heroTitle}`;
       }
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        changeGallery(1);
-      }
+    }
+
+    function changeHeroSlide(direction) {
+      updateHeroSlide(heroIndex + direction);
+    }
+
+    previousHeroButton.addEventListener("click", () => changeHeroSlide(-1));
+    nextHeroButton.addEventListener("click", () => changeHeroSlide(1));
+    heroDots.forEach((dot) => {
+      dot.addEventListener("click", () => updateHeroSlide(Number(dot.dataset.heroTo)));
     });
-    galleryDialog.addEventListener("touchstart", (event) => {
-      touchStartX = event.changedTouches[0].clientX;
+    heroCarousel.addEventListener("touchstart", (event) => {
+      heroTouchStartX = event.changedTouches[0].clientX;
     }, { passive: true });
-    galleryDialog.addEventListener("touchend", (event) => {
-      if (touchStartX === null) return;
-      const distance = event.changedTouches[0].clientX - touchStartX;
-      touchStartX = null;
+    heroCarousel.addEventListener("touchend", (event) => {
+      if (heroTouchStartX === null) return;
+      const distance = event.changedTouches[0].clientX - heroTouchStartX;
+      heroTouchStartX = null;
       if (Math.abs(distance) < 45) return;
-      changeGallery(distance < 0 ? 1 : -1);
+      changeHeroSlide(distance < 0 ? 1 : -1);
     }, { passive: true });
   }
 
