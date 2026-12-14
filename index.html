@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#103d32" />
     <title>Arborista Agustín Hermosilla | Servicios de arborismo</title>
     <link rel="preload" as="image" href="assets/hero-agustin.png" />
-    <link rel="stylesheet" href="styles.css?v=20261214-5" />
+    <link rel="stylesheet" href="styles.css?v=20261214-6" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -53,17 +53,18 @@
             <a class="button button-primary" href="#cotiza">Solicitar cotización <span aria-hidden="true">↗</span></a>
             <a class="button button-ghost" href="#credenciales">Conocer al equipo</a>
           </div>
-          <div class="hero-work-gallery" aria-label="Imágenes de trabajos del equipo">
-            <figure>
-              <img src="assets/faena-altura.png" alt="Profesional realizando arborismo en altura junto a un árbol" />
-            </figure>
-            <figure>
-              <img src="assets/palmera-faena.png" alt="Profesional revisando una palmera en un jardín" />
-            </figure>
-            <figure>
-              <img src="assets/corte-controlado.png" alt="Profesional realizando un corte controlado de árbol" />
-            </figure>
+          <div class="hero-work-gallery" aria-label="Galería de trabajos del equipo">
+            <button class="hero-gallery-thumb" type="button" data-caption="Trabajo de arborismo en altura" data-alt="Profesional realizando arborismo en altura junto a un árbol" aria-label="Ver en grande: trabajo de arborismo en altura">
+              <img src="assets/faena-altura.png" alt="" />
+            </button>
+            <button class="hero-gallery-thumb" type="button" data-caption="Revisión y arreglo de palmera" data-alt="Profesional revisando una palmera en un jardín" aria-label="Ver en grande: revisión y arreglo de palmera">
+              <img src="assets/palmera-faena.png" alt="" />
+            </button>
+            <button class="hero-gallery-thumb" type="button" data-caption="Corte controlado de árbol" data-alt="Profesional realizando un corte controlado de árbol" aria-label="Ver en grande: corte controlado de árbol">
+              <img src="assets/corte-controlado.png" alt="" />
+            </button>
           </div>
+          <p class="hero-gallery-hint">Toca una imagen para verla en grande y recorrer las faenas.</p>
           <div class="hero-meta" aria-label="Características del servicio">
             <span><b>01</b> Evaluación técnica</span>
             <span><b>02</b> Trabajo planificado</span>
@@ -270,6 +271,22 @@
       </section>
     </main>
 
+    <dialog class="work-gallery-dialog" id="work-gallery-dialog" aria-labelledby="gallery-caption">
+      <div class="gallery-dialog-top">
+        <p class="eyebrow light">Trabajos del equipo</p>
+        <button class="gallery-close" type="button" data-gallery-close>Cerrar</button>
+      </div>
+      <figure>
+        <img id="gallery-image" src="" alt="" />
+        <figcaption id="gallery-caption"></figcaption>
+      </figure>
+      <div class="gallery-controls" aria-label="Navegación de imágenes">
+        <button type="button" data-gallery-prev>Anterior</button>
+        <p id="gallery-count" aria-live="polite"></p>
+        <button type="button" data-gallery-next>Siguiente</button>
+      </div>
+    </dialog>
+
     <footer class="site-footer">
       <div class="container footer-grid">
         <a class="brand footer-brand" href="#inicio" aria-label="Volver al inicio">
@@ -289,6 +306,6 @@
     </a>
 
     <script src="site-config.js?v=20261214-3"></script>
-    <script src="script.js?v=20261214-4"></script>
+    <script src="script.js?v=20261214-5"></script>
   </body>
 </html>

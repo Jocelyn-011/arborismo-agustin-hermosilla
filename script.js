@@ -62,6 +62,77 @@
     });
   });
 
+  const galleryDialog = byId("work-gallery-dialog");
+  const galleryThumbs = Array.from(document.querySelectorAll(".hero-gallery-thumb"));
+  if (galleryDialog && galleryThumbs.length) {
+    const galleryImage = byId("gallery-image");
+    const galleryCaption = byId("gallery-caption");
+    const galleryCount = byId("gallery-count");
+    const previousButton = galleryDialog.querySelector("[data-gallery-prev]");
+    const nextButton = galleryDialog.querySelector("[data-gallery-next]");
+    const closeButton = galleryDialog.querySelector("[data-gallery-close]");
+    let galleryIndex = 0;
+    let galleryOpener = null;
+    let touchStartX = null;
+
+    function updateGallery(index) {
+      galleryIndex = (index + galleryThumbs.length) % galleryThumbs.length;
+      const thumb = galleryThumbs[galleryIndex];
+      const image = thumb.querySelector("img");
+      galleryImage.src = image.currentSrc || image.src;
+      galleryImage.alt = thumb.dataset.alt || "";
+      galleryCaption.textContent = thumb.dataset.caption || "";
+      galleryCount.textContent = `Imagen ${galleryIndex + 1} de ${galleryThumbs.length}`;
+    }
+
+    function openGallery(index, opener) {
+      galleryOpener = opener;
+      updateGallery(index);
+      if (!galleryDialog.open) galleryDialog.showModal();
+      closeButton.focus();
+    }
+
+    function changeGallery(direction) {
+      updateGallery(galleryIndex + direction);
+    }
+
+    galleryThumbs.forEach((thumb, index) => {
+      thumb.addEventListener("click", () => openGallery(index, thumb));
+    });
+    previousButton.addEventListener("click", () => changeGallery(-1));
+    nextButton.addEventListener("click", () => changeGallery(1));
+    closeButton.addEventListener("click", () => galleryDialog.close());
+
+    galleryDialog.addEventListener("click", (event) => {
+      if (event.target === galleryDialog) galleryDialog.close();
+    });
+    galleryDialog.addEventListener("close", () => {
+      galleryImage.removeAttribute("src");
+      if (galleryOpener) galleryOpener.focus();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (!galleryDialog.open) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        changeGallery(-1);
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        changeGallery(1);
+      }
+    });
+    galleryDialog.addEventListener("touchstart", (event) => {
+      touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    galleryDialog.addEventListener("touchend", (event) => {
+      if (touchStartX === null) return;
+      const distance = event.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(distance) < 45) return;
+      changeGallery(distance < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
   function validateForm(form) {
     let firstInvalid = null;
     form.querySelectorAll("[required]").forEach((field) => {
