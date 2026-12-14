@@ -4,25 +4,25 @@ Este documento resume necesidades conversadas para la web de arborismo. Sirve co
 
 ## Incorporado en la página
 
-- Cobertura limitada a la **Región Metropolitana**.
+- Atención principal en la **Región Metropolitana**. Las solicitudes de otras regiones se evalúan según traslado, condiciones y viabilidad económica.
 - Canal principal de cotización: **WhatsApp**. No se publica correo mientras no exista uno empresarial.
 - Solicitud de **3 a 5 fotos** del árbol, base, copa, acceso y entorno directamente en WhatsApp.
-- Cotización y fecha como solicitudes tentativas: sin precio fijo, pago online ni reserva automática.
-- Servicios visibles: poda y manejo; diagnóstico de riesgo y tomografía; trabajos especiales en altura; recuperación de drones; muestras científicas y semillas; manejo preventivo de vegetación; palmeras; retiro y limpieza.
+- Cotización y fecha coordinadas después de evaluar la faena: sin precio fijo, pago online, reserva automática ni calendario público.
+- Servicios visibles: poda y manejo; revisión de riesgo del árbol; recuperación de drones en altura; manejo preventivo de vegetación; arreglo de palmeras; corte de pasto; retiro y limpieza.
+- El manejo preventivo de vegetación se comunica como complemento durante la temporada de mayor riesgo de incendios, sin afirmar que previene incendios.
+- No se ofrecen mantenciones de jardín como poda de rosas u otros trabajos ornamentales.
 
 ## Pendiente de confirmar antes de prometerlo
 
 - Número laboral de WhatsApp y enlaces de Instagram, Facebook o WhatsApp Business.
-- Comunas específicas a priorizar dentro de la Región Metropolitana.
 - Nombre comercial, correo empresarial y fotografías reales del profesional y equipo.
 - Medios y condiciones de pago, política de cancelación y posibles cobros excepcionales por visita.
 - Horario o tiempo objetivo de respuesta.
-- Agenda externa y disponibilidad real del equipo.
-- Equipamiento, experiencia, permisos y alcance exacto para tomografía, muestras científicas, semillas y recuperación de drones.
+- Equipamiento, experiencia, permisos y alcance exacto para recuperación de drones en altura.
 
 ## Límites de comunicación
 
 - No ofrecer rescate de animales como servicio estándar.
-- No afirmar que el corte de pasto previene incendios; se comunica como apoyo al manejo preventivo de vegetación.
+- No publicar toma de muestras científicas o recolección de semillas como servicio abierto; cualquier solicitud privada se evalúa aparte.
 - Todo trabajo especial en altura queda sujeto a evaluación de seguridad, permisos y factibilidad.
 - No prometer una posición específica en Google; redes sociales, ficha de Google y SEO local son acciones comerciales futuras.
