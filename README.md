@@ -2,6 +2,10 @@
 
 Landing estática preparada para **GitHub Pages**. Presenta servicios de arborismo, credenciales informadas y un formulario que organiza las solicitudes en WhatsApp. La atención principal es en la **Región Metropolitana**; los trabajos en otras regiones se evalúan según traslado y condiciones de la faena.
 
+## Sitio publicado
+
+https://jocelyn-011.github.io/arborismo-agustin-hermosilla/
+
 ## Antes de publicar
 
 Abre [`site-config.js`](site-config.js) y completa al menos:
